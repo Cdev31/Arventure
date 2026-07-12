@@ -1,8 +1,17 @@
-import { Schema, model, models, Document } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  Model,
+  HydratedDocument
+} from "mongoose";
 
-export interface IDestination extends Document {
+export interface IDestination {
   name: string;
-  location: { lat: number; lng: number };
+  location: {
+    lat: number;
+    lng: number;
+  };
   ar_assets: {
     model_url: string;
     marker_url: string;
@@ -10,17 +19,55 @@ export interface IDestination extends Document {
   };
 }
 
+export type DestinationDocument =
+  HydratedDocument<IDestination>;
+
 const DestinationSchema = new Schema<IDestination>({
-  name: { type: String, required: true },
-  location: {
-    lat: { type: Number, required: true },
-    lng: { type: Number, required: true }
+  name: {
+    type: String,
+    required: true,
+    trim: true
   },
+
+  location: {
+    lat: {
+      type: Number,
+      required: true,
+      min: -90,
+      max: 90
+    },
+
+    lng: {
+      type: Number,
+      required: true,
+      min: -180,
+      max: 180
+    }
+  },
+
   ar_assets: {
-    model_url: String,
-    marker_url: String,
-    scale: { type: [Number], default: [1, 1, 1] }
+    model_url: {
+      type: String,
+      required: true
+    },
+
+    marker_url: {
+      type: String,
+      required: true
+    },
+
+    scale: {
+      type: [Number],
+      default: [1, 1, 1]
+    }
   }
 });
 
-export default models.Destination || model<IDestination>('Destination', DestinationSchema);
+const Destination: Model<IDestination> =
+  (models.Destination as Model<IDestination> | undefined) ??
+  model<IDestination>(
+    "Destination",
+    DestinationSchema
+  );
+
+export default Destination;

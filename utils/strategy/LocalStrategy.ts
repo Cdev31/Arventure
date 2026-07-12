@@ -1,10 +1,9 @@
 import { Strategy } from 'passport-local'
 
-
-// import { UserAdapter,  UserServices  } from "../../services/user"
 import { validatePassword } from '../HashPassword'
+import { UserServices } from '../../services/UserService'
 
-// const service = new UserServices(new UserAdapter())
+const service = new UserServices()
 
 
 export const localStrategy = new Strategy({
@@ -15,11 +14,11 @@ export const localStrategy = new Strategy({
     try {
         const user = await service.findByEmail(email)
 
-        if( user.status === 404 ) done(null, false)
+        if( user == null ) done(null, false)
         
-        if( user.status === 200 ){
+        if( user !== null ){
             
-            const isPassword =  validatePassword(password, user.response.password)
+            const isPassword =  validatePassword(password, user.password)
 
             if( isPassword !== true )  done(null, false)
 

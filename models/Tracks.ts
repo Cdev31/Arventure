@@ -1,18 +1,57 @@
-import mongoose, { Schema, model, models, Document } from 'mongoose';
+import {
+  Schema,
+  model,
+  models,
+  Model,
+  Types,
+  HydratedDocument
+} from "mongoose";
 
-export interface IRoute extends Document {
+export interface IRoute {
   title: string;
-  base_persona: 'explorador' | 'historiador';
-  stops: { order: number; destination: mongoose.Types.ObjectId }[];
+  base_persona: "explorador" | "historiador";
+  stops: {
+    order: number;
+    destination: Types.ObjectId;
+  }[];
 }
 
+export type RouteDocument = HydratedDocument<IRoute>;
+
 const RouteSchema = new Schema<IRoute>({
-  title: { type: String, required: true },
-  base_persona: { type: String, enum: ['explorador', 'historiador'], required: true },
-  stops: [{ 
-    order: Number, 
-    destination: { type: Schema.Types.ObjectId, ref: 'Destination' } 
-  }]
+  title: {
+    type: String,
+    required: true,
+    trim: true
+  },
+
+  base_persona: {
+    type: String,
+    enum: ["explorador", "historiador"],
+    required: true
+  },
+
+  stops: {
+    type: [
+      {
+        order: {
+          type: Number,
+          required: true
+        },
+
+        destination: {
+          type: Schema.Types.ObjectId,
+          ref: "Destination",
+          required: true
+        }
+      }
+    ],
+    default: []
+  }
 });
 
-export default models.Route || model<IRoute>('Route', RouteSchema);
+const Route: Model<IRoute> =
+  (models.Route as Model<IRoute> | undefined) ??
+  model<IRoute>("Route", RouteSchema);
+
+export default Route;

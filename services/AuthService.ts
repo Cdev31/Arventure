@@ -1,9 +1,10 @@
-import User from '../models/Users';
+import User, { IUser } from '../models/Users';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import { config } from '../config/ConfigEnv';
 
 export class AuthService {
-  private static readonly JWT_SECRET = process.env.JWT_SECRET || 'hackathon_secret';
+  private  readonly JWT_SECRET = config.jwtSecret;
 
   /**
    * Registra un nuevo usuario con matriz de intereses inicial
@@ -14,7 +15,7 @@ export class AuthService {
     const newUser = new User({
       ...userData,
       password: hashedPassword,
-      interest_matrix: { fotos: 5, batallas: 5, arquitectura: 5, leyendas: 5 }
+      interest_matrix: { fotos: 0, batallas: 0, arquitectura: 0, leyendas: 0 }
     });
 
     return await newUser.save();
@@ -23,7 +24,7 @@ export class AuthService {
   /**
    * Valida credenciales y genera token de sesión
    */
-  public static async login(email: string, pass: string) {
+  public async login(email: string, pass: string) {
     const user = await User.findOne({ email });
     if (!user) throw new Error('Usuario no encontrado');
 
