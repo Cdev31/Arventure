@@ -70,8 +70,9 @@ const connectDB = async (): Promise<void> => {
     console.error(
       `Error al conectar con MongoDB: ${message}`
     );
-
-    process.exit(1);
+    console.warn(
+      "Continuando sin conexión a MongoDB; la API seguirá operando con los datos en memoria."
+    );
   }
 };
 

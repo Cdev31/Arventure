@@ -92,6 +92,9 @@ export interface InteractionData {
   createdAt: Date;
 }
 
+export const travels: TravelData[] = [];
+export const interactions: InteractionData[] = [];
+
 /*
  * Datos estáticos de la aplicación.
  * Puedes agregar aquí todos los destinos, rutas y nodos.
