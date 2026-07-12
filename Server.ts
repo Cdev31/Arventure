@@ -1,5 +1,6 @@
 import Express, { Response } from 'express'
 import cors from 'cors'
+import 'reflect-metadata';
 import { config } from './config/ConfigEnv'
 import { routerApp } from './routes/IndexRouter'
 import { handlerConsoleError, handlerErrorSever, handlerMongoError } from './middleware/ErrorHandler'
